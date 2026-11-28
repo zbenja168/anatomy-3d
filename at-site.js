@@ -39,7 +39,8 @@ window.AT_SITE = {
      "current": true
     }
    ],
-   "setTitle": "Cardiovascular 3D Anatomy · Active Transport"
+   "setTitle": "Cardiovascular 3D Anatomy · Active Transport",
+   "art": false
   },
   "resp": {
    "course": "Respiratory",
@@ -64,7 +65,8 @@ window.AT_SITE = {
      "current": true
     }
    ],
-   "setTitle": "Respiratory 3D Anatomy · Active Transport"
+   "setTitle": "Respiratory 3D Anatomy · Active Transport",
+   "art": false
   },
   "renal": {
    "course": "Renal",
@@ -99,7 +101,8 @@ window.AT_SITE = {
      "current": true
     }
    ],
-   "setTitle": "Renal 3D Anatomy · Active Transport"
+   "setTitle": "Renal 3D Anatomy · Active Transport",
+   "art": false
   },
   "gi": {
    "course": "Gastrointestinal",
@@ -124,7 +127,8 @@ window.AT_SITE = {
      "current": true
     }
    ],
-   "setTitle": "Gastrointestinal 3D Anatomy · Active Transport"
+   "setTitle": "Gastrointestinal 3D Anatomy · Active Transport",
+   "art": false
   },
   "endo": {
    "course": "Endocrine",
@@ -149,7 +153,8 @@ window.AT_SITE = {
      "current": true
     }
    ],
-   "setTitle": "Endocrine 3D Anatomy · Active Transport"
+   "setTitle": "Endocrine 3D Anatomy · Active Transport",
+   "art": false
   },
   "repro": {
    "course": "Reproductive",
@@ -179,7 +184,8 @@ window.AT_SITE = {
      "current": true
     }
    ],
-   "setTitle": "Reproductive 3D Anatomy · Active Transport"
+   "setTitle": "Reproductive 3D Anatomy · Active Transport",
+   "art": false
   },
   "msk": {
    "course": "Skin & MSK",
@@ -214,7 +220,8 @@ window.AT_SITE = {
      "current": false
     }
    ],
-   "setTitle": "Skin & MSK 3D Anatomy · Active Transport"
+   "setTitle": "Skin & MSK 3D Anatomy · Active Transport",
+   "art": false
   }
  },
  "prefixParam": "c",
@@ -226,5 +233,6 @@ window.AT_SITE = {
   "204": "gi",
   "205": "repro",
   "210": "endo"
- }
+ },
+ "art": false
 };
