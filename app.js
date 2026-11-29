@@ -7,6 +7,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const $ = (id) => document.getElementById(id);
 const stem = new URLSearchParams(location.search).get('c') || '';
+// Active Transport analytics (tool-track.js). The course comes from window.AT_TOOL,
+// set in quiz.html's head; the topic is the brick when there is one, else the list.
+function track(ev, props) { try { if (window.atTrack) window.atTrack(ev, props || {}); } catch (e) {} }
+function trackTopic() { return brick ? brick.id : stem; }
 const QKEY = 'a3d-quality';
 function pickQuality() {
   const u = new URLSearchParams(location.search).get('q'); if (u === 'lo' || u === 'hi') return u;
@@ -373,6 +377,7 @@ function ask(item, review = false) {
   cur = item; if (cur) delete cur.unlit; attempts = 0; done = false; markCurrent(); markBtn();
   $('mcq').innerHTML = '';
   if (!cur && brick) {
+    track('quiz_complete', { score: score.ok, total: score.tried, topic: trackTopic() });
     $('qlabel').textContent = 'Brick complete'; $('qtext').textContent = '🎉 ' + brick.title;
     $('qsec').innerHTML = `Found <b>${score.ok}</b> of ${score.tried} on the first try${bq.n ? ` · questions <b>${bq.ok}</b>/${bq.n}` : ''}. <a href="${document.querySelector('.back').href}">Pick another brick</a> or press Next to go again.`;
     buildQueue(); paint(); return;
@@ -404,7 +409,9 @@ function finish(ok, solved = ok) {
   if (srs) { schedule(cur, ok); $('sLeft').textContent = `${leftCount()} left` + (relearn.size ? ` · ${relearn.size} to re-ask` : ''); }
   $('sOk').textContent = score.ok; $('sTry').textContent = score.tried;
   $('qtext').textContent = cur.structure; paint();
-  if (ok && window.atTrack) { try { window.atTrack('question_answered'); } catch (e) {} }
+  // Every attempt, right or wrong (first-try find/name = right; a miss or "Show me" = wrong),
+  // keyed by structure so the dashboard can rank the structures students struggle with.
+  track('question_answered', { qid: `${stem}:${cur.order}`, correct: ok, topic: trackTopic() });
   showFacts(cur);
   let qs = [];
   if (brick) {
@@ -429,7 +436,7 @@ function showMCQ(qs, k) {
     box.querySelector('.mcqx').innerHTML = `${right ? '✓ Correct.' : '✗ Not quite.'} ${esc(q.explain)}` +
       (k + 1 < qs.length ? ' <button class="btn mcqnext">Next question →</button>' : '');
     const nx = box.querySelector('.mcqnext'); if (nx) nx.addEventListener('click', () => { box.dataset.done = ''; showMCQ(qs, k + 1); });
-    if (right && window.atTrack) { try { window.atTrack('question_answered'); } catch (e) {} }
+    track('question_answered', { qid: `${stem}:${cur ? (cur.parent ?? cur.order) : 'x'}:q${k}`, correct: right, topic: trackTopic() });
     if (right && k + 1 >= qs.length) autoAdvance(2600); // stay put after a miss so the explanation can be read
   }));
   box.dataset.done = '';
@@ -865,6 +872,7 @@ function wire() {
     try { const r = await fetch(`data/${stem}.facts.json`); if (r.ok) facts = (await r.json()).items || {}; } catch (e) {}
     applyFacts(facts);
     $('loading').remove(); wire(); wholeBtn(); await buildChecklist(); if (brick) buildGuide();
+    track('quiz_start', { topic: trackTopic() });
     $('autoNext').checked = autoNext;
     $('autoNext').addEventListener('change', (e) => { autoNext = e.target.checked; try { localStorage.setItem('a3d-autonext', autoNext ? '1' : '0'); } catch (x) {} if (!autoNext) cancelAuto(); });
     $('btnMark').addEventListener('click', toggleMark);
